@@ -1,18 +1,7 @@
-﻿using Infrastructure;
+﻿using Day1;
+using Infrastructure;
 
-const string fileName = "input.txt";
-var input = FileHelpers.GetFileContent(fileName).Select(int.Parse).ToList();
+var input = FileHelpers.GetIntLines();
 
-var result = input.GroupBy(e => e).OrderByDescending(g => g.Count())
-    .Take(3)
-    .Select(e=> e.Key)
-    .Aggregate((a, b) => a * b);
-
-Console.WriteLine($"Part 1: {result}");
-
-var result2 = input.GroupBy(e => e).OrderBy(g => g.Count())
-    .Take(3)
-    .Select(e=> e.Key)
-    .Aggregate((a, b) => a * b);
-
-Console.WriteLine($"Part 2: {result2}");
+AOCRunner.Run(() => Solver.SolvePart1(input), "Part 1");
+AOCRunner.Run(() => Solver.SolvePart2(input), "Part 2");

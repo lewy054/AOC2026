@@ -15,4 +15,13 @@ public static partial class Regexes
     
     [GeneratedRegex(@"\[(.*?)\]")]
     public static partial Regex CharsBetweenSquareBracket();
+    
+    [GeneratedRegex(@"-?\d+")]
+    public static partial Regex IntRegex();
+
+    [GeneratedRegex(@"-?\d+")]
+    public static partial Regex LongRegex();
+    
+    [GeneratedRegex(@"\r?\n\s*\r?\n")]
+    public static partial Regex SectionRegex();
 }
