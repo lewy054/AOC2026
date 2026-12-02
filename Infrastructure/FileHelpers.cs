@@ -21,6 +21,9 @@ public static partial class FileHelpers
     /// </summary>
     public static string[] GetLines(string fileName = "input.txt")
         => File.ReadAllLines(ResolvePath(fileName));
+    
+    public static string GetLine(string fileName = "input.txt")
+        => File.ReadAllLines(ResolvePath(fileName))[0];
 
     /// <summary>
     /// Reads each line as an integer.
