@@ -16,7 +16,6 @@ public class Day2Tests
     {
         var solver = new Solver();
         solver.SolvePart1(plan).ShouldBe(totalDistance);
-
     }
 
     [Theory]
@@ -28,6 +27,5 @@ public class Day2Tests
     {
         var solver = new Solver();
         solver.SolvePart2(plan).ShouldBe(totalDistance);
-    
     }
 }

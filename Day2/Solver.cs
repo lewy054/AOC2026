@@ -29,7 +29,8 @@ public class Solver
     public int SolvePart2(string program)
     {
         var rearrangedProgram = "";
-        var waypointIndex = GetBestWaypointIndex(program, 'r');
+        var initialWaypoint = 'r';
+        var waypointIndex = GetBestWaypointIndex(program, initialWaypoint);
 
         while (true)
         {
@@ -41,9 +42,10 @@ public class Solver
             {
                 break;
             }
+
             waypointIndex = GetBestWaypointIndex(program, startWaypoint);
-            
         }
+
         var result = SolvePart1(rearrangedProgram);
         return result;
     }
@@ -53,8 +55,8 @@ public class Solver
         var waypoint = Pattern[waypointIndex];
         var biggestDistanceWaypointIndex = program.IndexOf(waypoint);
         return biggestDistanceWaypointIndex;
-
     }
+
     private int GetBestWaypointIndex(string program, char currentWaypoint)
     {
         var index = Pattern.IndexOf(currentWaypoint);
@@ -78,5 +80,4 @@ public class Solver
 
         return -1;
     }
-    
 }
