@@ -19,11 +19,15 @@ public class Day2Tests
 
     }
 
-    // [Fact]
-    // public void Part2()
-    // {
-    //     var testInput = FileHelpers.GetIntLines("Examples/day02.txt");
-    //     Solver.SolvePart2(testInput).ShouldBe(193050);
-    //
-    // }
+    [Theory]
+    [InlineData("rybryb", 32)]
+    [InlineData("vrvbvg", 33)]
+    [InlineData("groovyyoyo", 55)]
+    [InlineData("roygbvroygbvroygbv", 103)]
+    public void Part2(string plan, int totalDistance)
+    {
+        var solver = new Solver();
+        solver.SolvePart2(plan).ShouldBe(totalDistance);
+    
+    }
 }
