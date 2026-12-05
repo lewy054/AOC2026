@@ -5,7 +5,7 @@ using Xunit;
 
 namespace AOC2026.Tests;
 
-public class Tests
+public class Day1Tests
 {
     [Fact]
     public void Part1()
