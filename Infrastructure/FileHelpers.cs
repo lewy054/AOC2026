@@ -104,4 +104,12 @@ public static partial class FileHelpers
         => GetLines(fileName)
             .Select(line => line.ToCharArray())
             .ToArray();
+    
+    /// <summary>
+    /// Reads a single line and splits it by whitespace.
+    /// Example: GetStringValues() => ["123", "abc", "456"]
+    /// </summary>
+    public static string[] GetStringValues(string fileName = "input.txt")
+        => GetLine(fileName)
+            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
 }
