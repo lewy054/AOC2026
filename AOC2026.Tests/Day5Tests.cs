@@ -63,4 +63,32 @@ public class Day5Tests
         var result = solver.SolvePart1();
         result.ShouldBe(4268);
     }
+    
+    [Theory]
+    [InlineData("[4096]", "[*2]", 8192)]
+    [InlineData("[8192]", "[*2]", 8192)]
+    [InlineData("[9999]", "[9]", 9999)]
+    [InlineData("[1000]", "[*10]", 1000)]
+    [InlineData("[999]", "[9]", 9999)]
+    [InlineData("[9999]", "[*1]", 9999)]
+    public void ShouldNotExceedFourDigits(string firstInput, string secondInput, int result)
+    {
+        var display = new Display()
+        {
+            MaxDisplayDigits = 4
+        };
+
+        display.DoOperation(firstInput);
+        display.DoOperation(secondInput);
+
+        display.DisplayResult.ShouldBe(result);
+    }
+    
+    [Fact]
+    public void DoFullOperationWithMaxFourDigits()
+    {
+        var solver = new Solver(["[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]", "[bksp]"]);
+        var result = solver.SolvePart2();
+        result.ShouldBe(35332647);
+    }
 }

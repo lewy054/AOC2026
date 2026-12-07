@@ -5,4 +5,6 @@ var input = FileHelpers.GetStringValues();
 
 var solver = new Solver(input);
 AOCRunner.Run(solver.SolvePart1, "Part 1");
-// AOCRunner.Run(() => Solver.SolvePart2(string.Join("", input)), "Part 2");
+
+var solver2 = new Solver(input);
+AOCRunner.Run(solver2.SolvePart2, "Part 2");

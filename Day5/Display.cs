@@ -5,7 +5,22 @@ namespace Day5;
 
 public class Display
 {
-    public int DisplayResult { get; set; }
+    private int displayResult;
+    public int DisplayResult
+    {
+        get => displayResult;
+        set
+        {
+            if (MaxDisplayDigits.HasValue && value.ToString().Length > MaxDisplayDigits.Value)
+            {
+                return;
+            }
+
+            displayResult = value;
+        }
+    }
+
+    public int? MaxDisplayDigits { get; set; }
 
     public void DoOperation(string button)
     {
@@ -70,7 +85,6 @@ public class Display
                 }
 
                 DisplayResult = int.Parse(displayString[0..^1]);
-
                 break;
         }
     }

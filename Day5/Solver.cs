@@ -11,14 +11,44 @@ public class Solver
     }
 
     private const int MostButtonPressed = 3;
-    
+
     public int SolvePart1()
     {
-        Solve(new Display(), 0);
+        SolveWithMaxButtonPress(new Display(), 0);
         return results.Sum();
     }
 
-    private void Solve(Display display, int currentPresses)
+    public int SolvePart2()
+    {
+        SolveWithLimit(new Display()
+        {
+            MaxDisplayDigits = 4
+        });
+        return results.Sum();
+    }
+
+    private void SolveWithLimit(Display display)
+    {
+        if (!results.Add(display.DisplayResult))
+        {
+            return;
+        }
+
+        foreach (var button in buttons)
+        {
+            var newDisplay = new Display()
+            {
+                DisplayResult = display.DisplayResult,
+                MaxDisplayDigits = display.MaxDisplayDigits
+            };
+
+            newDisplay.DoOperation(button);
+
+            SolveWithLimit(newDisplay);
+        }
+    }
+
+    private void SolveWithMaxButtonPress(Display display, int currentPresses)
     {
         results.Add(display.DisplayResult);
         if (currentPresses == MostButtonPressed)
@@ -33,11 +63,7 @@ public class Solver
                 DisplayResult = display.DisplayResult
             };
             newDisplay.DoOperation(button);
-            Solve(newDisplay, currentPresses + 1);
+            SolveWithMaxButtonPress(newDisplay, currentPresses + 1);
         }
     }
-    
-    // public int SolvePart2(string[] buttons)
-    // {
-    // }
 }
