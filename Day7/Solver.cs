@@ -41,7 +41,6 @@ public static partial class Solver
 
         foreach (var point in points)
         {
-            Console.WriteLine($"Trying {name}: {point.Operation}");
             try
             {
                 switch (point.Operation)
@@ -86,14 +85,8 @@ public static partial class Solver
             string.Join("\n", errors)
         );
     }
-    
-    public static IEnumerable<string> SearchForLines(string[] lines, string name)
-    {
-        return lines.Where(e =>
-            e.StartsWith($"{name} is ", StringComparison.Ordinal));
-    }
 
-    public static PointDefinition ParseLine(string line)
+    private static PointDefinition ParseLine(string line)
     {
         var match = Regexes.At().Match(line);
 
